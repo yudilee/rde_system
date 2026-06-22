@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\PurchaseRequisition;
 use App\Models\Part;
 use App\Models\JobOrder;
+use App\Models\TimelineEntry;
 use App\Http\Requests\PurchaseRequisitionRequest;
 use Illuminate\Http\Request;
 
@@ -55,7 +56,12 @@ class PurchaseRequisitionController extends Controller
     public function show($id)
     {
         $requisition = PurchaseRequisition::findOrFail($id);
-        return view('purchase-requisitions.show', compact('requisition'));
+        $entries = TimelineEntry::where('timelineable_type', PurchaseRequisition::class)
+            ->where('timelineable_id', $requisition->id)
+            ->with('user')
+            ->orderBy('created_at', 'desc')
+            ->get();
+        return view('purchase-requisitions.show', compact('requisition', 'entries'));
     }
 
     public function edit($id)

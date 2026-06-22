@@ -49,4 +49,12 @@ class TimelineController extends Controller
         $timelineEntry->delete();
         return back()->with('success', 'Entry deleted.');
     }
+
+    public function download(TimelineEntry $timelineEntry)
+    {
+        if (!$timelineEntry->file_path || !Storage::exists($timelineEntry->file_path)) {
+            abort(404, 'File not found or has been deleted.');
+        }
+        return Storage::download($timelineEntry->file_path, $timelineEntry->file_name);
+    }
 }

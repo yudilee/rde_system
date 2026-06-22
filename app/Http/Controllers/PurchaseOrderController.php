@@ -6,6 +6,7 @@ use App\Models\PurchaseOrderHeader;
 use App\Models\PurchaseOrderDetail;
 use App\Models\Vendor;
 use App\Models\Part;
+use App\Models\TimelineEntry;
 use Illuminate\Http\Request;
 use App\Http\Requests\PurchaseOrderRequest;
 use Illuminate\Support\Facades\DB;
@@ -109,7 +110,12 @@ class PurchaseOrderController extends Controller
     {
         $header = PurchaseOrderHeader::findOrFail($id);
         $details = PurchaseOrderDetail::where('voucher_number', $header->voucher_number)->get();
-        return view('purchase-orders.show', compact('header', 'details'));
+        $entries = TimelineEntry::where('timelineable_type', PurchaseOrderHeader::class)
+            ->where('timelineable_id', $header->id)
+            ->with('user')
+            ->orderBy('created_at', 'desc')
+            ->get();
+        return view('purchase-orders.show', compact('header', 'details', 'entries'));
     }
 
     public function edit($id)

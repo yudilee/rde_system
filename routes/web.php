@@ -173,6 +173,7 @@ Route::middleware(['auth'])->group(function () {
     // Timeline
     Route::post('timeline', [TimelineController::class, 'store'])->name('timeline.store');
     Route::delete('timeline/{timelineEntry}', [TimelineController::class, 'destroy'])->name('timeline.destroy');
+    Route::get('timeline/{timelineEntry}/download', [TimelineController::class, 'download'])->name('timeline.download');
 
     // Workflow
     Route::post('workflow/transition', [\App\Http\Controllers\WorkflowController::class, 'transition'])->name('workflow.transition');

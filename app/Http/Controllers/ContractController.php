@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Contract;
 use App\Models\ContractJob;
+use App\Models\TimelineEntry;
 use App\Http\Requests\ContractRequest;
 use App\Traits\HandlesBatchActions;
 use Illuminate\Http\Request;
@@ -55,7 +56,12 @@ class ContractController extends Controller
     public function show(Contract $contract)
     {
         $contractJobs = ContractJob::where('contract_number', $contract->contract_number)->get();
-        return view('contracts.show', compact('contract', 'contractJobs'));
+        $entries = TimelineEntry::where('timelineable_type', Contract::class)
+            ->where('timelineable_id', $contract->id)
+            ->with('user')
+            ->orderBy('created_at', 'desc')
+            ->get();
+        return view('contracts.show', compact('contract', 'contractJobs', 'entries'));
     }
 
     public function edit(Contract $contract)

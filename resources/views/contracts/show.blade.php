@@ -63,6 +63,10 @@
                 </div>
             </div>
             @endif
+
+            <div class="mt-6 max-w-3xl">
+                <x-timeline :timelineable="$contract" :entries="$entries" />
+            </div>
         </div>
     </div>
 </x-app-layout>

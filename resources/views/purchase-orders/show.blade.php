@@ -66,6 +66,10 @@
                     @endcan
                 </div>
             </div>
+
+            <div class="mt-6 max-w-3xl">
+                <x-timeline :timelineable="$header" :entries="$entries" />
+            </div>
         </div>
     </div>
 </x-app-layout>

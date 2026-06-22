@@ -40,6 +40,10 @@
                     @endif
                 </div>
             </div>
+
+            <div class="mt-6 max-w-3xl">
+                <x-timeline :timelineable="$requisition" :entries="$entries" />
+            </div>
         </div>
     </div>
 </x-app-layout>
