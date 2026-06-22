@@ -1,0 +1,87 @@
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex justify-between items-center">
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">New Transaction</h2>
+            <a href="{{ route('transactions.index') }}" class="text-blue-600 hover:underline">&larr; Back</a>
+        </div>
+    </x-slot>
+    <div class="py-12">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                <form method="POST" action="{{ route('transactions.store') }}">
+                    @csrf
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Transaction Type</label>
+                            <select name="transaction_type2" required class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                <option value="00">Receipt (00)</option>
+                                <option value="09">Vendor Retour (09)</option>
+                                <option value="10">Transfer (10)</option>
+                                <option value="11">Sales (11)</option>
+                                <option value="18">Sales Retour (18)</option>
+                                <option value="19">Transfer Retour (19)</option>
+                                <option value="20">Adjustment + (20)</option>
+                                <option value="21">Adjustment - (21)</option>
+                                <option value="22">Scrapping (22)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Voucher Number</label>
+                            <input type="text" name="voucher_number" required class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Voucher Date</label>
+                            <input type="date" name="voucher_date" required value="{{ date('Y-m-d') }}" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Part Number</label>
+                            <select name="part_number" required class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500" id="part-select">
+                                <option value="">-- Select Part --</option>
+                                @foreach($parts as $p)
+                                <option value="{{ $p->part_number }}" data-stock="{{ $p->stock_qty }}">{{ $p->part_number }} - {{ $p->description }} (Stock: {{ $p->stock_qty }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700">Description</label>
+                            <input type="text" name="description" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Quantity</label>
+                            <input type="number" step="0.01" name="quantity" required class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Unit Price</label>
+                            <input type="number" step="0.01" name="unit_price" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Net Price</label>
+                            <input type="number" step="0.01" name="net_price" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Amount</label>
+                            <input type="number" step="0.01" name="amount" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Job Number</label>
+                            <select name="job_number" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">-- None --</option>
+                                @foreach($jobOrders as $j)
+                                <option value="{{ $j->job_number }}">{{ $j->job_number }} - {{ $j->description }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Reference Voucher</label>
+                            <input type="text" name="reference_voucher" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end gap-2">
+                        <a href="{{ route('transactions.index') }}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">Cancel</a>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">Create Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

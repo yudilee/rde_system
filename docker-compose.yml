@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rde_app
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_URL=http://localhost:8080
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/var/www/html/database/database.sqlite
+      - QUEUE_CONNECTION=database
+      - SESSION_DRIVER=file
+      - CACHE_DRIVER=file
+    volumes:
+      - rde_storage:/var/www/html/storage
+      - rde_database:/var/www/html/database
+
+volumes:
+  rde_storage:
+    driver: local
+  rde_database:
+    driver: local
